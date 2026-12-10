@@ -27,9 +27,10 @@ Para no re-descubrir por qué el código es así. Stack/convenciones básicas en
   incidente del secreto expuesto).
 - Plantillas versionadas: `.env.example` (producción) y `.env.demo.example`
   (demo). Los archivos reales nunca se commitean.
-- El workflow de reset del demo es **manual** (`workflow_dispatch`), sin `schedule`:
-  se desactivó el cron cada 6 h para evitar notificaciones de GitHub Actions y
-  porque `DEMO_RESET_DATABASE_URL` no está configurado en el repo.
+- El reset del demo es **manual** y no usa GitHub Actions: se hace con el botón
+  “Restaurar demo” del panel o con `npm run demo:reset -- --confirm`. Se eliminó
+  el workflow (antes con cron cada 6 h) para evitar notificaciones de Actions; los
+  deploys los maneja Vercel con su integración de Git.
 
 ## Integridad de datos y errores
 

@@ -205,10 +205,11 @@
 
 ## Reset del demo (2026-11-11)
 
-- El reset automático cada 6 h quedó **desactivado**: `demo-reset.yml` conserva solo
-  `workflow_dispatch`. Se quitó el `schedule` para evitar las notificaciones de GitHub
-  Actions y porque el secreto `DEMO_RESET_DATABASE_URL` no estaba configurado.
-- El demo se restaura manualmente con el botón “Restaurar demo” o `npm run demo:reset`.
+- Se **eliminó** el workflow de GitHub Actions (`demo-reset.yml`, antes con cron cada
+  6 h) para cortar las notificaciones de Actions: no había secreto configurado y los
+  deploys los hace Vercel por integración de Git.
+- El demo se restaura manualmente con el botón “Restaurar demo” o
+  `npm run demo:reset -- --confirm`.
 
 ## Pendientes (propuestos, esperando decisión — opcionales)
 

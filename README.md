@@ -91,7 +91,7 @@ para ajustes de tu máquina y está ignorado por git.
 | `npm run db:clean-e2e` | Borra solo los datos que crea el e2e              |
 | `npm run db:backup` | Guarda un JSON completo en `backups/` (ignorado por git) |
 | `npm run db:restore -- backups/archivo.json --reemplazar` | Restaura un respaldo (**destructivo**) |
-| `npm run demo:reset` | Recrea los datos demo con `.env.demo` (**destructivo**, solo demo) |
+| `npm run demo:reset -- --confirm` | Recrea los datos demo con `.env.demo` (**destructivo**, solo demo) |
 
 ## Estructura
 
