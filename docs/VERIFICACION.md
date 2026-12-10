@@ -68,9 +68,11 @@ npm run db:restore -- backups/…json --reemplazar   # solo con autorización: e
 
 - `/respaldo` debe mostrar las dos tarjetas y descargar el JSON.
 - `/exportar/ventas`, `gastos`, `abonos`, `clientas`, `productos` deben responder
-  `200 text/csv; charset=utf-8`; una tabla inventada debe dar 404.
-- Verificar que el CSV abra bien en Excel (BOM + `;`) y que los filtros de la lista
-  se conserven en el enlace de exportación.
+  `200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`; una tabla
+  inventada debe dar 404.
+- Verificar que el `.xlsx` abra bien en Excel/LibreOffice, con cabecera pintada, cifras
+  en pesos y fechas `dd/mm/yyyy`, y que los filtros de la lista se conserven en el
+  enlace de exportación.
 
 ## 5. Detector de diseño (impeccable)
 

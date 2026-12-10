@@ -40,7 +40,7 @@ src/
 ├── actions/            auth, clientes, productos, ventas, gastos (+ index que re-exporta)
 ├── components/ui/      Button, Card, Badge, Input, Select, Textarea, EmptyState, PageHeader
 ├── components/         Sidebar, Footer, Pagination, ConfirmDialog, SubirImagen
-├── lib/                db.ts (Neon), auth.ts (HMAC), format.ts, csv.ts, flash.ts, queries/
+├── lib/                db.ts (Neon), auth.ts (HMAC), format.ts, excel.ts, flash.ts, queries/
 ├── styles/global.css   Tailwind v4 con tokens @theme
 db/                     schema.sql, seed
 scripts/                db-init.ts, db-seed.ts, db-backup.mjs, db-restore.mjs, e2e.sh

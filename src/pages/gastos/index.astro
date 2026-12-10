@@ -96,7 +96,7 @@ const tonos: Record<string, 'neutral' | 'wine' | 'warning' | 'success' | 'danger
     description={`${totalRegistros} ${totalRegistros === 1 ? 'registro' : 'registros'}${hayFiltro ? '' : ' en total'} · ${formatCOP(total)}`}
   >
     <Button variant="outline" href={exportHref}>
-      <FileDown size={15} /> Exportar CSV
+      <FileDown size={15} /> Exportar Excel
     </Button>
     <Button href="/gastos/nuevo"><Plus size={15} /> Nuevo gasto</Button>
   </PageHeader>

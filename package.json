@@ -30,7 +30,8 @@
     "@neon/env": "^1.6.3",
     "@neondatabase/serverless": "^1.2.0",
     "astro": "^7.4.1",
-    "chart.js": "^4.5.1"
+    "chart.js": "^4.5.1",
+    "write-excel-file": "^4.1.10"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.11",

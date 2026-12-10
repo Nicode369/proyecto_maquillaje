@@ -17,9 +17,9 @@ src/
 │   ├── login.astro          Form de contraseña (botón/input size lg)
 │   ├── logout.astro         POST → borra cookie → 302 /login (endpoint, NO action; ver DECISIONS)
 │   ├── ayuda.astro          Guía de uso en español (8 tarjetas paso a paso)
-│   ├── respaldo.astro       Descarga JSON completo, CSV por módulo e instrucciones de restauración
+│   ├── respaldo.astro       Descarga JSON completo, Excel por módulo e instrucciones de restauración
 │   ├── respaldo.json.ts     Endpoint GET con todas las tablas (JSON versión 1, no-store)
-│   ├── exportar/[tabla].ts  CSV por allowlist (ventas, gastos, abonos, clientas, productos)
+│   ├── exportar/[tabla].ts  Excel (.xlsx) por allowlist (ventas, gastos, abonos, clientas, productos)
 │   ├── ventas/              index (filtros+paginación+badges), nueva (checkbox crédito),
 │   │                        [id] (detalle + abonos + botón recibo), recibo/[id] (print)
 │   ├── productos/           index (KPIs stock + miniaturas + filtros), nuevo, importar
@@ -58,7 +58,7 @@ src/
 │   ├── importar.ts          Parseo de listas pegadas (TSV/CSV/Markdown), normalización y preview
 │   ├── fechas.ts            esFechaISO(): valida fechas reales del calendario
 │   ├── errores.ts           fallo(mensaje, código): ActionError 400/404/409
-│   ├── csv.ts               CSV con BOM, separador ;, CRLF, escape y anti-fórmulas
+│   ├── excel.ts             Excel .xlsx: cabecera pintada, anchos, formatos COP/fecha y anti-fórmulas
 │   └── queries/             SQL crudo, uno por módulo:
 │       ├── types.ts         Tipos de filas (+Abono; Venta con credito/saldo; ClienteResumen con saldo)
 │       ├── clientes.ts      CRUD + búsqueda + saldo pendiente por clienta

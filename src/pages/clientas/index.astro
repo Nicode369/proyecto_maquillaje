@@ -46,7 +46,7 @@ const exportHref = `/exportar/clientas${q ? `?q=${encodeURIComponent(q)}` : ''}`
     description={`${total} ${total === 1 ? 'registrada' : 'registradas'} · ${nuevas} ${nuevas === 1 ? 'nueva' : 'nuevas'} este mes`}
   >
     <Button variant="outline" href={exportHref}>
-      <FileDown size={15} /> Exportar CSV
+      <FileDown size={15} /> Exportar Excel
     </Button>
     <Button href="/clientas/nueva"><Plus size={15} /> Nueva clienta</Button>
   </PageHeader>

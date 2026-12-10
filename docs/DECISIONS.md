@@ -98,9 +98,13 @@ Para no re-descubrir por qué el código es así. Stack/convenciones básicas en
 - **Restaurar es destructivo**: `db-restore.mjs` exige `--reemplazar`, valida versión y
   columnas, hace `TRUNCATE ... RESTART IDENTITY CASCADE` + INSERTs en una sola
   transacción (orden por FKs). Sin `pg_dump` disponible, el JSON es la copia portable.
-- **CSV** (`/exportar/[tabla]`): allowlist explícita; separador `;` y BOM UTF-8 para
-  Excel en español; CRLF; celdas con `"`/`;`/salto de línea entre comillas; prefijo `'`
-  si empiezan con `= + - @` para evitar inyección de fórmulas. En ventas, "Abonado" es
+- **Excel XLSX** (`/exportar/[tabla]`): allowlist explícita de las 5 tablas; se genera
+  un `.xlsx` real con `write-excel-file` (JS puro, apto para Vercel). La cabecera queda
+  fija (fondo blush `#f3c9d9`, texto tinta `#2a1b20`, negrita y borde), con anchos de
+  columna, cifras COP con formato `"$"#,##0`, fechas como `dd/mm/yyyy` (texto, para
+  evitar corrimientos de zona horaria) y celdas de texto forzadas a `String` (un valor
+  que empiece con `= + - @` no se interpreta como fórmula). En productos se exportan
+  solo precios unitarios (compra, venta y margen); en ventas, "Abonado" es
   `total − saldo` solo si es crédito, y "Saldo" 0 si es de contado.
 - **Privacidad**: ambos endpoints viven detrás del middleware; no se enlazan desde
   fuera del panel. Los respaldos locales van a `backups/` (ignorado por git).

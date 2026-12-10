@@ -59,10 +59,10 @@
   a la página 1. Se muestra `Mostrando X–Y de Z`; las imágenes de producto usan
   `loading="lazy"` y `decoding="async"`. El texto filtra la página al instante y
   Enter busca en todas (aviso cuando hay más de 24).
-- **Exportar inventario**: botón “Exportar CSV” en Productos que descarga el
+- **Exportar inventario**: botón “Exportar Excel” en Productos que descarga el
   inventario con los filtros activos (`q`, `categoria`, `stock`, `inactivos`);
-  incluye stock, precios, margen y valor costo/venta. Sin filtros exporta todo.
-  Formato CSV `;` + BOM, listo para Excel.
+  incluye stock, precios unitarios y margen. Sin filtros exporta todo.
+  Formato `.xlsx` con cabecera en color, listo para Excel.
 - **Buscador de productos en “Nueva venta”**: se reemplazó el `<select>` por un
   combobox con búsqueda sin acentos por nombre, marca o categoría. Muestra hasta
   50 resultados (con aviso si hay más), navegación con flechas/Enter/Escape,
@@ -123,8 +123,8 @@
   Verificado en producción (WhatsApp/redes).
 - **Toast de login**: el aviso "Sesión iniciada" usa el flash existente y aparece en la
   home tras autenticarse.
-- **Respaldo y exportación** (2026-10-22): `/respaldo` con JSON completo y CSVs por
-  módulo; `npm run db:backup` / `db:restore` (restaurar exige `--reemplazar`).
+- **Respaldo y exportación** (2026-10-22): `/respaldo` con JSON completo y Excel
+  (`.xlsx`) por módulo; `npm run db:backup` / `db:restore` (restaurar exige `--reemplazar`).
   `backups/` está en `.gitignore`.
 - **Paginación**: 50 por página en ventas y gastos; 24 por página en productos
   (tarjetas con imagen), con conteo real, filtros y página preservados.
